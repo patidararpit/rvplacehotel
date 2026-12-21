@@ -1,0 +1,519 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.85rem;
+
+  /* QUIZFLOW BRAND */
+
+  --primary: oklch(0.62 0.22 262);
+  --primary-foreground: oklch(0.98 0.01 260);
+  --primary-glow: oklch(0.72 0.18 250);
+
+  --secondary: oklch(0.96 0.01 255);
+  --secondary-foreground: oklch(0.22 0.02 260);
+
+  --background: oklch(0.985 0.003 260);
+  --foreground: oklch(0.2 0.02 260);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 260);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.02 260);
+
+  --muted: oklch(0.96 0.004 255);
+  --muted-foreground: oklch(0.52 0.015 260);
+
+  --accent: oklch(0.95 0.03 255);
+  --accent-foreground: oklch(0.22 0.02 260);
+
+  --destructive: oklch(0.62 0.24 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --success: oklch(0.7 0.16 145);
+  --success-foreground: oklch(0.98 0 0);
+
+  --warning: oklch(0.82 0.16 85);
+  --warning-foreground: oklch(0.2 0.04 70);
+
+  --border: oklch(0.9 0.008 260);
+  --input: oklch(0.92 0.008 260);
+  --ring: oklch(0.62 0.22 262);
+
+  --sidebar: oklch(0.17 0.02 260);
+  --sidebar-foreground: oklch(0.94 0.01 260);
+
+  --sidebar-primary: oklch(0.62 0.22 262);
+  --sidebar-primary-foreground: oklch(0.98 0.01 260);
+
+  --sidebar-accent: oklch(0.24 0.02 260);
+  --sidebar-accent-foreground: oklch(0.96 0.01 260);
+
+  --sidebar-border: oklch(0.24 0.02 260);
+  --sidebar-ring: oklch(0.62 0.22 262);
+
+  --chart-1: oklch(0.62 0.22 262);
+  --chart-2: oklch(0.68 0.18 220);
+  --chart-3: oklch(0.78 0.16 85);
+  --chart-4: oklch(0.7 0.2 320);
+  --chart-5: oklch(0.62 0.22 25);
+
+  --gradient-primary:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--primary-glow)
+    );
+
+  --gradient-hero:
+    linear-gradient(
+      135deg,
+      oklch(0.62 0.22 262),
+      oklch(0.68 0.18 220)
+    );
+
+  --shadow-card:
+    0 1px 2px oklch(0.2 0.02 260 / 0.04),
+    0 8px 24px oklch(0.2 0.02 260 / 0.06);
+
+  --shadow-glow:
+    0 10px 40px -10px
+    oklch(0.62 0.22 262 / 0.45);
+}
+.dark {
+  --background: oklch(0.14 0.02 260);
+  --foreground: oklch(0.96 0.01 260);
+
+  --card: oklch(0.18 0.02 260);
+  --card-foreground: oklch(0.96 0.01 260);
+
+  --popover: oklch(0.18 0.02 260);
+  --popover-foreground: oklch(0.96 0.01 260);
+
+  --primary: oklch(0.72 0.2 262);
+  --primary-foreground: oklch(0.14 0.02 260);
+
+  --primary-glow: oklch(0.82 0.16 250);
+
+  --secondary: oklch(0.24 0.02 260);
+  --secondary-foreground: oklch(0.96 0.01 260);
+
+  --muted: oklch(0.22 0.02 260);
+  --muted-foreground: oklch(0.7 0.015 260);
+
+  --accent: oklch(0.28 0.03 260);
+  --accent-foreground: oklch(0.96 0.01 260);
+
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.27 0.02 260);
+  --input: oklch(0.27 0.02 260);
+  --ring: oklch(0.72 0.2 262);
+
+  --sidebar: oklch(0.12 0.02 260);
+  --sidebar-foreground: oklch(0.94 0.01 260);
+
+  --sidebar-primary: oklch(0.72 0.2 262);
+  --sidebar-primary-foreground: oklch(0.14 0.02 260);
+
+  --sidebar-accent: oklch(0.2 0.02 260);
+  --sidebar-accent-foreground: oklch(0.96 0.01 260);
+
+  --sidebar-border: oklch(0.22 0.02 260);
+  --sidebar-ring: oklch(0.72 0.2 262);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: color-mix(in oklab, var(--card) 70%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .bg-gradient-primary { background: var(--gradient-primary); }
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+}
+
+button{
+  cursor: pointer !important;
+}
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 3px;
+}
+@media (max-width: 1023px) {
+  .displayNoneClss {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   GLOBAL DARK MODE POLISH & CONSISTENCY
+   Transforms all light-mode background, text, border, hover, and badge classes
+   into cohesive, high-contrast dark mode surfaces across the entire project.
+   Ensures text is always clearly legible without white boxes or invisible text.
+   ========================================================================== */
+
+/* 1. Background colors in Dark Mode */
+.dark .bg-white,
+.dark .bg-slate-50,
+.dark .bg-gray-50,
+.dark .bg-zinc-50,
+.dark .bg-neutral-50 {
+  background-color: var(--card) !important;
+  color: var(--foreground);
+}
+
+.dark .bg-gray-50\/50,
+.dark .bg-gray-50\/80,
+.dark .bg-white\/50,
+.dark .bg-white\/60,
+.dark .bg-white\/80,
+.dark .bg-white\/90 {
+  background-color: oklch(0.20 0.02 260) !important;
+  color: var(--foreground);
+}
+
+.dark .bg-gray-100,
+.dark .bg-gray-100\/50,
+.dark .bg-slate-100,
+.dark .bg-zinc-100 {
+  background-color: oklch(0.22 0.02 260) !important;
+  color: var(--foreground);
+}
+
+.dark .bg-gray-200,
+.dark .bg-gray-300,
+.dark .bg-slate-200,
+.dark .bg-zinc-200 {
+  background-color: oklch(0.25 0.02 260) !important;
+  color: var(--foreground);
+}
+
+/* 2. Hover states in Dark Mode (Stops table rows & buttons from turning white on hover!) */
+.dark tr:hover,
+.dark tr.hover\:bg-gray-50:hover,
+.dark tr.hover\:bg-gray-100:hover,
+.dark tr.hover\:bg-white:hover {
+  background-color: oklch(0.23 0.02 260) !important;
+  color: var(--foreground);
+}
+
+.dark .hover\:bg-white:hover,
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-gray-100:hover,
+.dark .hover\:bg-gray-200:hover,
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-zinc-50:hover,
+.dark .hover\:bg-zinc-100:hover {
+  background-color: oklch(0.24 0.02 260) !important;
+  color: var(--foreground) !important;
+}
+
+.dark .hover\:bg-white\/30:hover,
+.dark .hover\:bg-white\/60:hover,
+.dark .hover\:bg-white\/80:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 3. Text colors in Dark Mode */
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-gray-600,
+.dark .text-black,
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-slate-600,
+.dark .text-zinc-900,
+.dark .text-zinc-800,
+.dark .text-zinc-700,
+.dark .text-zinc-600 {
+  color: var(--foreground) !important;
+}
+
+.dark .text-gray-500,
+.dark .text-slate-500,
+.dark .text-zinc-500 {
+  color: var(--muted-foreground) !important;
+}
+
+.dark .text-gray-400,
+.dark .text-slate-400,
+.dark .text-zinc-400 {
+  color: oklch(0.78 0.015 260) !important;
+}
+
+.dark .hover\:text-gray-900:hover,
+.dark .hover\:text-gray-800:hover,
+.dark .hover\:text-gray-700:hover,
+.dark .hover\:text-gray-600:hover,
+.dark .hover\:text-black:hover {
+  color: var(--foreground) !important;
+}
+
+/* 4. Borders & Dividers in Dark Mode */
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300,
+.dark .border-gray-400,
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300,
+.dark .border-zinc-100,
+.dark .border-zinc-200,
+.dark .border-zinc-300 {
+  border-color: var(--border) !important;
+}
+
+.dark .divide-gray-100 > * + *,
+.dark .divide-gray-200 > * + *,
+.dark .divide-gray-300 > * + * {
+  border-color: var(--border) !important;
+}
+
+/* 5. Translucent Status Badges, Pills & Buttons in Dark Mode */
+/* Blue */
+.dark .bg-blue-50,
+.dark .bg-blue-100,
+.dark .bg-blue-200 {
+  background-color: rgba(59, 130, 246, 0.18) !important;
+  color: rgb(147, 197, 253) !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
+}
+.dark .text-blue-600,
+.dark .text-blue-700 {
+  color: rgb(96, 165, 250) !important;
+}
+.dark .border-blue-200,
+.dark .border-blue-300 {
+  border-color: rgba(59, 130, 246, 0.35) !important;
+}
+.dark .hover\:bg-blue-50:hover,
+.dark .hover\:bg-blue-100:hover,
+.dark .hover\:bg-blue-200:hover {
+  background-color: rgba(59, 130, 246, 0.28) !important;
+}
+
+/* Green */
+.dark .bg-green-50,
+.dark .bg-green-100,
+.dark .bg-green-200 {
+  background-color: rgba(34, 197, 94, 0.18) !important;
+  color: rgb(134, 239, 172) !important;
+  border-color: rgba(34, 197, 94, 0.35) !important;
+}
+.dark .text-green-600,
+.dark .text-green-700 {
+  color: rgb(74, 222, 128) !important;
+}
+.dark .border-green-200,
+.dark .border-green-300 {
+  border-color: rgba(34, 197, 94, 0.35) !important;
+}
+.dark .hover\:bg-green-50:hover,
+.dark .hover\:bg-green-100:hover,
+.dark .hover\:bg-green-200:hover {
+  background-color: rgba(34, 197, 94, 0.28) !important;
+}
+
+/* Emerald / Teal / Cyan */
+.dark .bg-emerald-50,
+.dark .bg-emerald-100,
+.dark .bg-emerald-200,
+.dark .bg-teal-50,
+.dark .bg-teal-100,
+.dark .bg-cyan-50,
+.dark .bg-cyan-100 {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+  color: rgb(110, 231, 183) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+.dark .text-emerald-600,
+.dark .text-emerald-700,
+.dark .text-teal-600,
+.dark .text-cyan-600 {
+  color: rgb(52, 211, 153) !important;
+}
+.dark .border-emerald-200,
+.dark .border-teal-200,
+.dark .border-cyan-200 {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+/* Red / Rose */
+.dark .bg-red-50,
+.dark .bg-red-100,
+.dark .bg-red-200,
+.dark .bg-rose-50,
+.dark .bg-rose-100 {
+  background-color: rgba(239, 68, 68, 0.18) !important;
+  color: rgb(252, 165, 165) !important;
+  border-color: rgba(239, 68, 68, 0.35) !important;
+}
+.dark .text-red-600,
+.dark .text-red-700,
+.dark .text-rose-600 {
+  color: rgb(248, 113, 113) !important;
+}
+.dark .border-red-200,
+.dark .border-red-300,
+.dark .border-rose-200 {
+  border-color: rgba(239, 68, 68, 0.35) !important;
+}
+.dark .hover\:bg-red-50:hover,
+.dark .hover\:bg-red-100:hover,
+.dark .hover\:bg-red-200:hover {
+  background-color: rgba(239, 68, 68, 0.28) !important;
+}
+
+/* Yellow / Amber / Orange */
+.dark .bg-yellow-50,
+.dark .bg-yellow-100,
+.dark .bg-yellow-200,
+.dark .bg-amber-50,
+.dark .bg-amber-100,
+.dark .bg-amber-200,
+.dark .bg-orange-50,
+.dark .bg-orange-100,
+.dark .bg-orange-200 {
+  background-color: rgba(245, 158, 11, 0.18) !important;
+  color: rgb(253, 230, 138) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+.dark .text-yellow-600,
+.dark .text-yellow-700,
+.dark .text-amber-600,
+.dark .text-orange-600 {
+  color: rgb(251, 191, 36) !important;
+}
+.dark .border-yellow-200,
+.dark .border-amber-200,
+.dark .border-orange-200 {
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+.dark .hover\:bg-yellow-50:hover,
+.dark .hover\:bg-yellow-100:hover,
+.dark .hover\:bg-amber-50:hover,
+.dark .hover\:bg-amber-100:hover {
+  background-color: rgba(245, 158, 11, 0.28) !important;
+}
+
+/* Purple / Indigo / Violet / Pink */
+.dark .bg-purple-50,
+.dark .bg-purple-100,
+.dark .bg-purple-200,
+.dark .bg-indigo-50,
+.dark .bg-indigo-100,
+.dark .bg-indigo-200,
+.dark .bg-pink-50,
+.dark .bg-pink-100 {
+  background-color: rgba(168, 85, 247, 0.18) !important;
+  color: rgb(216, 180, 254) !important;
+  border-color: rgba(168, 85, 247, 0.35) !important;
+}
+.dark .text-purple-600,
+.dark .text-indigo-600,
+.dark .text-pink-600 {
+  color: rgb(192, 132, 252) !important;
+}
+.dark .border-purple-200,
+.dark .border-indigo-200,
+.dark .border-pink-200 {
+  border-color: rgba(168, 85, 247, 0.35) !important;
+}
+.dark .hover\:bg-purple-50:hover,
+.dark .hover\:bg-purple-100:hover,
+.dark .hover\:bg-indigo-50:hover {
+  background-color: rgba(168, 85, 247, 0.28) !important;
+}
+
+/* 6. Inputs, Selects & Placeholders in Dark Mode */
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--muted-foreground) !important;
+  opacity: 0.75;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  color: var(--foreground);
+}
+

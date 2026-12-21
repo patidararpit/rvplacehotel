@@ -1,0 +1,36 @@
+export interface SessionUser {
+  address?: string;
+  hotelEmail?: string;
+  hotelMobile?: string;
+  gstLegalName?: string;
+  gstTradeName?: string;
+  gstStateCode?: string;
+  gstVerifiedAt?: string | null;
+  _id?: string;
+  user_id?: string;
+  name?: string;
+  email?: string;
+  mobile?: string;
+  role?: string;
+  permissions?: string[];
+  isActive?: boolean;
+  avatar?: string;
+  hotelLogo?: string;
+  hotel_id?: string;
+  hotelId?: string;
+  hotelName?: string;
+  branch_id?: string;
+  branchId?: string;
+  branchName?: string;
+  branchCode?: string;
+  gstNumber?: string;
+  gstVerificationStatus?: string;
+  state?: string;
+  city?: string;
+  country?: string;
+  stateCode?: string;
+  checkInTime?: string;
+  checkOutTime?: string;
+  check_in_time?: string;
+  check_out_time?: string;
+}
